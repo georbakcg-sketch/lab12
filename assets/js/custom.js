@@ -78,3 +78,99 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+//lab12
+// Memory Game
+document.addEventListener('DOMContentLoaded', () => {
+  const gameBoard = document.getElementById('gameBoard');
+  const movesSpan = document.getElementById('moves');
+  const matchesSpan = document.getElementById('matches');
+  const startBtn = document.getElementById('startBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const winMessage = document.getElementById('winMessage');
+  const difficultySelect = document.getElementById('difficulty');
+
+  let cards = [];
+  let flippedCards = [];
+  let moves = 0;
+  let matches = 0;
+  let totalPairs = 0;
+
+  startBtn.addEventListener('click', startGame);
+  restartBtn.addEventListener('click', startGame);
+
+  function startGame() {
+    moves = 0;
+    matches = 0;
+    movesSpan.textContent = moves;
+    matchesSpan.textContent = matches;
+    winMessage.textContent = '';
+    flippedCards = [];
+
+    const difficulty = difficultySelect.value;
+    let numCards;
+    if (difficulty === 'easy') numCards = 6;
+    else if (difficulty === 'medium') numCards = 12;
+    else numCards = 18;
+
+    totalPairs = numCards / 2;
+
+    const symbols = ['🍎','🍌','🍇','🍓','🍒','🍍','🥝','🍉','🥑'].slice(0,totalPairs);
+    cards = [...symbols, ...symbols];
+    shuffle(cards);
+
+    gameBoard.innerHTML = '';
+    gameBoard.className = 'game-board ' + difficulty;
+
+    cards.forEach((symbol, index) => {
+      const card = document.createElement('div');
+      card.classList.add('card');
+      card.dataset.symbol = symbol;
+      card.dataset.index = index;
+      card.textContent = ''; 
+      card.addEventListener('click', flipCard);
+      gameBoard.appendChild(card);
+    });
+  }
+
+  function flipCard(e) {
+    const card = e.currentTarget;
+    if (flippedCards.length >= 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+    card.classList.add('flipped');
+    card.textContent = card.dataset.symbol;
+    flippedCards.push(card);
+
+    if (flippedCards.length === 2) {
+      moves++;
+      movesSpan.textContent = moves;
+
+      if (flippedCards[0].dataset.symbol === flippedCards[1].dataset.symbol) {
+        flippedCards.forEach(c => c.classList.add('matched'));
+        matches++;
+        matchesSpan.textContent = matches;
+        flippedCards = [];
+
+        if (matches === totalPairs) {
+          winMessage.textContent = `🎉 You won in ${moves} moves!`;
+        }
+      } else {
+        setTimeout(() => {
+          flippedCards.forEach(c => {
+            c.classList.remove('flipped');
+            c.textContent = '';
+          });
+          flippedCards = [];
+        }, 800);
+      }
+    }
+  }
+
+  function shuffle(array) {
+    for (let i = array.length -1; i >0; i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+  }
+});
+//lab12

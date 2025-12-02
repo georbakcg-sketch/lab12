@@ -1447,6 +1447,46 @@
 
     </section><!-- /Contact Section -->
 
+
+    <!--lab12-->
+    <!-- Memory Game Section -->
+    <section id="memory-game" class="section light-background">
+      <div class="container section-title">
+        <h2>Memory Game</h2>
+        <p>Test your memory by matching all the cards!</p>
+      </div>
+
+      <div class="container">
+        
+        <div class="difficulty-selector">
+          <label for="difficulty">Select difficulty:</label>
+          <select id="difficulty">
+            <option value="easy">Easy (4×3)</option>
+            <option value="hard">Hard (6×4)</option>
+          </select>
+        </div>
+
+      
+        <div class="stats-panel">
+          <p>Moves: <span id="moves">0</span></p>
+          <p>Matches: <span id="matches">0</span></p>
+        </div>
+
+    
+        <div class="buttons-panel">
+          <button id="startBtn" class="btn">Start Game</button>
+          <button id="restartBtn" class="btn">Restart</button>
+        </div>
+
+    
+        <div id="gameBoard" class="game-board"></div>
+
+    
+        <div id="winMessage" class="win-message"></div>
+      </div>
+    </section>
+    <!--lab12-->
+
   </main>
 
   <footer id="footer" class="footer dark-background">

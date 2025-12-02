@@ -208,3 +208,51 @@ body {
   100% { opacity: 0; transform: translateY(-20px); }
 }
 
+
+
+
+/*lab12*/
+/* Game board */
+.game-board {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Example: easy = 3x2, medium = 4x3, hard = 6x3 */
+.game-board.easy { grid-template-columns: repeat(3, 100px); }
+.game-board.medium { grid-template-columns: repeat(4, 100px); }
+.game-board.hard { grid-template-columns: repeat(6, 100px); }
+
+.card {
+  width: 100px;
+  height: 100px;
+  background-color: #007BFF;
+  color: white;
+  font-size: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 8px;
+  user-select: none;
+  transform: perspective(600px) rotateY(0deg);
+  transition: transform 0.5s;
+}
+
+.card.flipped {
+  transform: perspective(600px) rotateY(180deg);
+  background-color: #28a745;
+}
+
+.card.matched {
+  background-color: #ffc107;
+  cursor: default;
+}
+
+.win-message {
+  font-size: 1.5rem;
+  color: green;
+  margin-top: 15px;
+}
+/*lab12*/
